@@ -488,6 +488,18 @@ msd_load_timer_cb(tp_event_p ev, tp_udata_p tp_udata) {
 }
 
 
+static void
+tp_signal_handler(int sig) {
+
+	switch (sig) {
+	case SIGINT:
+	case SIGTERM:
+		tp_shutdown(g_data.tp);
+		break;
+	}
+}
+
+
 int
 main(int argc, char *argv[]) {
 	int error = 0;
@@ -668,7 +680,6 @@ main(int argc, char *argv[]) {
 	}
 	info_sysres(&g_data.sysres, NULL, 0, NULL);
 
-	tp_signal_handler_add_tp(g_data.tp);
 	signal_install(tp_signal_handler);
 
 	write_pid(cmd_line_data.pid_file_name); /* Store pid to file. */
